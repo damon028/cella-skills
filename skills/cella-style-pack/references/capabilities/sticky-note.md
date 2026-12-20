@@ -1,6 +1,6 @@
 # 目标节点能力契约：便签（`sticky-note`）
 
-对应能力包：`@cella/cap-sticky-note`（`src/capabilities/sticky-note/`）  
+对应能力契约：`@cella/cap-sticky-note`  
 开放外部 `.cstyle`：`true`（支持自由换皮）  
 扩展视图：无（`views` 省略，不设聚焦视图与侧栏视图）
 

@@ -167,8 +167,7 @@ function main() {
       '',
       '下一步：',
       `  1. 按需编辑 ${outDir}/entry.tsx、style.css、manifest.json 与 preview.svg`,
-      `  2. 静态预检：node "${resolve(__dirname, 'validate-pack.js')}" "${outDir}"`,
-      `  3. 离线打包：node "${resolve(__dirname, 'pack.js')}" "${outDir}"`
+      `  2. 静态预检：node "${resolve(__dirname, 'validate-pack.js')}" "${outDir}"`
     ].join('\n') + '\n'
   )
 }

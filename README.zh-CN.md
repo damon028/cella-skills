@@ -2,13 +2,13 @@
 
 # Cella Skills
 
-**面向 AI 编程智能体的 [Cella](https://github.com/damon028/Cella) 扩展与生态开发技能集**
+**面向第三方生态开发者的 [Cella](https://github.com/damon028/Cella) 外部扩展与样式包 AI 编程技能集**
 
 [English](./README.md) · **简体中文**
 
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Open%20Standard-1A73E8?style=flat-square)](https://agentskills.io)
 [![Multi-Agent](https://img.shields.io/badge/Works%20With-Claude%20Code%20%7C%20Codex%20%7C%20Antigravity%20%7C%20Cursor%20%7C%20Copilot-D97757?style=flat-square)](#-安装方式)
-[![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A522.15-3C873A?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org)
+[![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A518-3C873A?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-595B5F?style=flat-square)](./LICENSE)
 
 [技能目录](#-已收录技能) · [安装方式](#-安装方式) · [快速上手](#-快速上手开发一款-cstyle-便签样式包) · [仓库结构](#-仓库结构) · [扩展与维护](#-扩展与维护)
@@ -19,7 +19,7 @@
 
 ## 简介
 
-**Cella Skills** 遵循开放的 **Agent Skills** 规范与渐进披露（Progressive Disclosure）实践，将 Cella 的画布节点契约、样式包沙箱红线、受控原语与确定性校验工具封装为模块化技能，让编程智能体（Antigravity、Claude Code、Codex、Cursor、GitHub Copilot 等）无需通读整个主仓源码，也能高一次通过率地开发、预检并打包 Cella 扩展。
+**Cella Skills** 遵循开放的 **Agent Skills** 规范与渐进披露（Progressive Disclosure）实践，专为 Cella 第三方生态开发者打造。本仓库将 Cella 公开的画布节点能力契约、样式包沙箱红线、受控 SDK 原语与零依赖静态预检脚本封装为模块化技能，让编程智能体（Antigravity、Claude Code、Codex、Cursor、GitHub Copilot 等）无需依赖 Cella 内部源码仓库，即可高一次通过率地开发并预检外部 `.cstyle` 扩展。
 
 ---
 
@@ -27,9 +27,9 @@
 
 | 技能 | 目录 | 适用场景 | 内置工具脚本 |
 |---|---|---|---|
-| **Cella 样式包开发**<br>`cella-style-pack` | [`skills/cella-style-pack`](./skills/cella-style-pack/SKILL.md) | 开发、预检与打包 Cella 画布节点外部 `.cstyle` 样式包（亦涵盖仓内官方内置卡面接线分支）；首批内置 `sticky-note` 能力契约、`@cella/style-sdk` 原语、28 枚 `--cella-*` 公开令牌、68 枚图标白名单及 `FocusView` / `SidebarView` 软骨架参考 | `init-pack.js`（脚手架）<br>`validate-pack.js`（零依赖静态预检）<br>`pack.js`（打包桥接） |
+| **Cella 外部样式包开发**<br>`cella-style-pack` | [`skills/cella-style-pack`](./skills/cella-style-pack/SKILL.md) | 面向第三方开发者，端到端开发与预检 Cella 画布节点外部独立 `.cstyle` 样式包；首批提供 `sticky-note` 能力契约、`@cella/style-sdk` 原语、28 枚 `--cella-*` 公开令牌、68 枚图标白名单及 `FocusView` / `SidebarView` 软骨架参考 | `init-pack.js`（脚手架）<br>`validate-pack.js`（零依赖静态预检） |
 
-> 后续将随 Cella Clean-Slate vNext 演进持续扩充新节点能力契约（Markdown / 图片 / 音频 / 数据节点等）及 `.cwidget` 画布小组件开发技能。
+> 后续将随 Cella 生态开放持续扩充更多公开节点能力契约（Markdown / 图片 / 音频 / 数据节点等）及 `.cwidget` 画布小组件开发技能。
 
 ---
 
@@ -88,7 +88,7 @@ cp -R cella-skills/skills/cella-style-pack ~/.agents/skills/
 
 ## 🛠 快速上手：开发一款 `.cstyle` 便签样式包
 
-安装技能后，直接向你的编程智能体描述想要制作的卡面视觉风格，智能体将自动按 [`SKILL.md`](./skills/cella-style-pack/SKILL.md) 中的 6 步流程执行；你也可以手动运行内置的零依赖工具脚本：
+安装技能后，直接向你的编程智能体描述想要制作的卡面视觉风格，智能体将自动按 [`SKILL.md`](./skills/cella-style-pack/SKILL.md) 中的 5 步流程执行；你也可以手动运行内置的零依赖工具脚本：
 
 ```bash
 # 1. 初始化合规样式包目录骨架（零依赖）
@@ -101,13 +101,9 @@ node skills/cella-style-pack/scripts/init-pack.js ./my-polaroid-note \
 
 # 2. 零依赖静态预检（校验 manifest、图标白名单、沙箱禁令、CSS 与配额）
 node skills/cella-style-pack/scripts/validate-pack.js ./my-polaroid-note
-
-# 3. 桥接本地 Cella 主仓执行完整编译、净化并打包为 .cstyle（需 Node.js >= 22.15）
-CELLA_REPO=/path/to/Cella \
-  node skills/cella-style-pack/scripts/pack.js ./my-polaroid-note -o ./acme--polaroid-note.cstyle
 ```
 
-> **提示**：`init-pack.js` 与 `validate-pack.js` 为 100% 纯 Node.js 标准库实现，可在任何外部目录零依赖独立运行；最终 `.cstyle` 打包需本地具备 Cella 仓库（通过 `CELLA_REPO` 环境变量或 `--cella-root` 参数指定）。
+> **提示**：`init-pack.js` 与 `validate-pack.js` 为 100% 纯 Node.js 标准库实现，零外部依赖，可在任意目录独立运行并交付合规的样式包源码目录。
 
 ---
 
@@ -124,17 +120,16 @@ cella-skills/
 │   └── plugin.json                     # Codex 插件元数据
 ├── skills/
 │   └── cella-style-pack/
-│       ├── SKILL.md                    # 技能主入口（触发条件 + 6 步工作流 + 完成判据）
+│       ├── SKILL.md                    # 技能主入口（触发条件 + 5 步工作流 + 完成判据）
 │       ├── references/                 # 渐进披露参考文档（按需读取）
 │       │   ├── manifest-and-controls.md
 │       │   ├── sdk-and-sandbox.md
 │       │   ├── extended-views.md
-│       │   ├── builtin-integration.md
 │       │   └── capabilities/
 │       │       ├── sticky-note.md
 │       │       └── _template.md
 │       ├── assets/starter-cstyle/      # 最小可运行外部 .cstyle 样板
-│       └── scripts/                    # init-pack / validate-pack / pack
+│       └── scripts/                    # init-pack.js / validate-pack.js（零依赖 ESM）
 ├── template/
 │   └── SKILL.md                        # 新增技能模板
 ├── LICENSE

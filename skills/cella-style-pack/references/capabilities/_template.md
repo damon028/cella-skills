@@ -1,8 +1,8 @@
 # 目标节点能力契约模板：`<中文名>`（`<type>`）
 
-> 每当 Cella 仓库新增一个开放外部 `.cstyle` 换皮（`allowExternalStylePacks: true`）的能力包时，复制本文件为 `references/capabilities/<type>.md`，填齐以下 5 节后即可供智能体按需读取，无需改动 `SKILL.md`。
+> 每当 Cella 开放新的可换皮节点能力契约（支持外部 `.cstyle`）时，复制本文件为 `references/capabilities/<type>.md`，填齐以下 5 节后即可供智能体按需读取，无需改动 `SKILL.md`。
 
-对应能力包：`@cella/cap-<type>`（`src/capabilities/<type>/`）  
+对应能力契约：`@cella/cap-<type>`  
 开放外部 `.cstyle`：`true`  
 支持扩展视图：`focus: true | false` · `sidebar: true | false`
 

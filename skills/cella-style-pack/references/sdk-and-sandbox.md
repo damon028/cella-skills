@@ -1,6 +1,6 @@
 # `@cella/style-sdk`、公开主题令牌与沙箱边界参考
 
-权威来源：Cella `src/style-sdk/{types,primitives,palette,context}.ts`、`src/remote-tree/security.ts`、`src/main/canvas/stylePacks/cssSanitizer.ts`。
+面向第三方 `.cstyle` 样式包的 `@cella/style-sdk` 运行时契约、公开主题令牌与 Worker 沙箱安全边界（SDK `1.0.0`）。
 
 ---
 
@@ -37,7 +37,7 @@ interface CardProps<TVm, TCommands, TStyleProps> {
 ```
 
 ### 常用 Hooks 与辅助函数（从 `@cella/style-sdk` 导入）
-- `useStyleTranslation()` → `{ t(key, vars?) }`：读取本包 `messages/*.json`（内置包为 `messages.ts`），找不到键时回退默认词典。
+- `useStyleTranslation()` → `{ t(key, vars?) }`：读取本包 `messages/*.json`，找不到键时回退默认词典。
 - `resolveStylePaletteColor(color, table = 'fill', fallback)`：把 `'1'..'9'` 映射为 `var(--palette-fill-n)` / `var(--palette-content-n)`，校验并透传 `#hex`，缺省返回 `fallback`。
 - `normalizeStyleTint(raw)`：将空值与 `'default'` 哨兵归为 `undefined`。
 - `usePortIntentHandler(portId, intent, handler)`：监听发向本节点的端口交互意图。
@@ -62,7 +62,7 @@ interface CardProps<TVm, TCommands, TStyleProps> {
 - **SVG**：`svg` `g` `path` `circle` `ellipse` `rect` `line` `polyline` `polygon` `defs` `linearGradient` `radialGradient` `stop` `clipPath` `mask` `pattern` `text` `tspan` `title` `use`。
 - **明确禁用标签**：`iframe`、`webview`、`object`、`embed`、`frame`、`script`、`style`、`link`、`meta`、`base`、`form`、`a`、`img`（用 `<Image>` 替代）、`video`、`audio`、`canvas`（外部包禁用）、`foreignObject`。
 - **手势隔离属性**：所有安全 HTML/SVG 元素都支持 `canvasGesture="nodrag" | "nowheel" | "both"`。
-- **Worker 净化事件载荷**：外部 `.cstyle` 回调拿到的是纯 JSON 载荷（直接读 `e.value`、`e.checked`、`e.key`、`e.metaKey` 等），**没有真实 DOM `e.target`**；写兼容双轨的代码时可采用 `const val = typeof e?.value === 'string' ? e.value : e?.target?.value ?? ''`。
+- **Worker 净化事件载荷**：外部 `.cstyle` 回调拿到的是纯 JSON 载荷（直接读 `e.value`、`e.checked`、`e.key`、`e.metaKey` 等），**没有真实 DOM `e.target`**；读取输入值时推荐写法为 `const val = typeof e?.value === 'string' ? e.value : e?.target?.value ?? ''`。
 
 ---
 
@@ -84,7 +84,7 @@ interface CardProps<TVm, TCommands, TStyleProps> {
 
 ## 4. `style.css` 净化与作用域规则
 
-主进程安装/打包期使用 `lightningcss`（`errorRecovery: false`）执行严格重写并包裹 `@scope ([data-cstyle-scope="<packId>"]) to ([data-cstyle-slot])`：
+宿主在安装/加载期使用 `lightningcss`（`errorRecovery: false`）执行严格重写并包裹 `@scope ([data-cstyle-scope="<packId>"]) to ([data-cstyle-slot])`：
 
 - **必须遵守**：
   - 所有类名使用包专属前缀（如 `.my-polaroid-root`），避免与宿主类名冲突。

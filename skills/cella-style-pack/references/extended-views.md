@@ -8,8 +8,8 @@
 
 宿主通过 `activePack.views?.[kind] ?? defaultPack.views?.[kind] ?? null` 解析扩展视图：
 
-- 如果你开发的样式包**只想美化画布小卡面**，**不要**在 `manifest.json` 中写 `views`，也无需编写 `FocusView` / `SidebarView`——打开聚焦或侧栏时，宿主会自动回落挂载该节点官方 `default` 包的标准视图。
-- 只有当你确实要提供**全新风格的聚焦或侧栏界面**（或在开发新节点的 `default/` 官方默认包）时，才声明 `views` 并导出对应组件。
+- 如果你开发的样式包**只想美化画布小卡面**，**不要**在 `manifest.json` 中写 `views`，也无需编写 `FocusView` / `SidebarView`——打开聚焦或侧栏时，宿主会自动回落挂载该节点默认包的标准视图。
+- 只有当你确实要提供**全新风格的聚焦或侧栏界面**时，才声明 `views` 并导出对应组件。
 - 单个扩展视图抛错或超时只收起该视图并回退卡面，绝不会杀死画布卡面会话。
 
 ---
@@ -23,8 +23,7 @@
      "sidebar": true
    }
    ```
-2. **外部 `.cstyle`（`entry.tsx`）**：具名导出 `export function FocusView(props: CardProps<...>)` 和/或 `export function SidebarView(props: CardProps<...>)`。
-3. **内置官方样式包**：拆分为独立文件 `FocusView.tsx`、`SidebarView.tsx`（及对应 `.test.tsx`），并在 `index.ts` 导出对象上挂载 `FocusView`、`SidebarView`。
+2. **入口文件（`entry.tsx`）**：具名导出 `export function FocusView(props: CardProps<...>)` 和/或 `export function SidebarView(props: CardProps<...>)`。
 
 ---
 

@@ -1,6 +1,6 @@
 # `manifest.json` 规范、控件声明与图标白名单
 
-权威来源：Cella `src/style-sdk/manifest.ts` 与 `src/style-sdk/iconNames.ts`（`manifestVersion: 1`，`STYLE_PACK_SDK_VERSION: "1.0.0"`）。根对象开启 `additionalProperties: false`，**任何未定义字段都会导致校验失败**。
+公开契约版本：`manifestVersion: 1`，`STYLE_PACK_SDK_VERSION: "1.0.0"`。根对象开启 `additionalProperties: false`，**任何未定义字段都会导致校验失败**；`permissions`、`dataTemplate`、`nodeIdentity` 为宿主保留键，第三方 `.cstyle` 严禁声明。
 
 ---
 
@@ -20,7 +20,6 @@
 | `description` | 否 | `LocalizedText` | 简短描述 |
 | `author` / `license` | 否 | 非空字符串 | 作者与许可（如 `"MIT"`） |
 | `preview` | 否 | `{ file: "preview.(svg\|png\|webp)", fit?: "cover" \| "contain" }` | 卡面画廊缩略图；推荐 `"fit": "contain"` |
-| `nodeIdentity` | 仅内置 default | `{ displayName, icon, keywords? }` | **仅官方内置 `default/` 必配**；外部 `.cstyle` 与扩展卡面不写 |
 | `headerMode` | 否 | `"follow-setting" \| "active-only" \| "none"` | 缺省 `"follow-setting"`；无框/手绘型可设为 `"none"` |
 | `elevation` | 否 | `"none" \| "card" \| "custom"` | 缺省 `"none"`（见第 2 节） |
 | `elevationRadius` | 否 | `"sm" \| "md" \| "lg"` | 仅 `elevation: "card"` 时生效，缺省 `"lg"` |
@@ -32,7 +31,7 @@
 
 ---
 
-## 2. 海拔与投影边界（`elevation`，ADR-0247）
+## 2. 海拔与投影边界（`elevation`）
 
 - `"none"`：无宿主阴影，内层安全边界锁死 `contain: layout style paint`。适合裸文字、纯线条或透明无框节点。
 - `"card"`：由宿主 `StyleHostCard` 在安全边界外代绘统一 `--cella-shadow-card` / `--cella-shadow-card-drag` 阴影，圆角由 `elevationRadius`（`sm`/`md`/`lg`）指定。适合常规标准圆角卡片。
@@ -104,7 +103,7 @@
 
 ## 6. 允许的 68 枚 Hugeicons 图标白名单
 
-`manifest.json`（`nodeIdentity.icon`、`styleControls[].options[].icon`、`primaryActions[].icon`）以及组件中的 `<Icon name="..." />` **只能**使用以下精确名称：
+`manifest.json`（`styleControls[].options[].icon`、`primaryActions[].icon`）以及组件中的 `<Icon name="..." />` **只能**使用以下精确名称：
 
 - **操作与状态**：`Add01Icon` · `Remove01Icon` · `Cancel01Icon` · `Tick01Icon` · `Tick02Icon` · `Edit02Icon` · `Delete02Icon` · `Copy01Icon` · `Download01Icon` · `Upload01Icon` · `AiSearch01Icon` · `Settings01Icon` · `MoreHorizontalIcon` · `MoreVerticalIcon` · `RefreshIcon` · `FilterIcon` · `SparklesIcon` · `InformationCircleIcon` · `Alert02Icon` · `CheckmarkCircle02Icon` · `Maximize01Icon`
 - **方向与布局**：`ArrowLeft01Icon` · `ArrowRight01Icon` · `ArrowUp01Icon` · `ArrowDown01Icon` · `GridViewIcon` · `Layers01Icon`
