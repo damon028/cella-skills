@@ -38,7 +38,7 @@ description: >-
 
 - **外部 `.cstyle`（推荐用脚手架）**：
   ```bash
-  node scripts/init-pack.mjs <targetDir> --pack-id <scope/slug> --target-type <type> --name-zh "<中文名>" --name-en "<English Name>"
+  node scripts/init-pack.js <targetDir> --pack-id <scope/slug> --target-type <type> --name-zh "<中文名>" --name-en "<English Name>"
   ```
   也可直接参照最小可运行样板 [assets/starter-cstyle/](assets/starter-cstyle/manifest.json)。
 - **仓内内置官方卡面**：在 `src/styles/<targetType>/<variant>/` 建立 7 件套（细则见 [references/builtin-integration.md](references/builtin-integration.md)）。
@@ -89,14 +89,14 @@ description: >-
 执行技能包自带的零依赖静态预检脚本：
 
 ```bash
-node scripts/validate-pack.mjs <packDir>
+node scripts/validate-pack.js <packDir>
 ```
 
 （若校验的是 Cella 仓内官方样式包，追加 `--builtin` 参数。）
 
 逐条修复所有 `ERROR` 并审阅 `WARN`，**直到脚本输出 `PASS` 且退出码为 `0`**。
 
-**完成判据**：`validate-pack.mjs` 返回退出码 `0`（零 `ERROR`）。
+**完成判据**：`validate-pack.js` 返回退出码 `0`（零 `ERROR`）。
 
 ---
 
@@ -104,7 +104,7 @@ node scripts/validate-pack.mjs <packDir>
 
 - **外部 `.cstyle` 打包**：
   ```bash
-  node scripts/pack.mjs <packDir> -o <outFile.cstyle>
+  node scripts/pack.js <packDir> -o <outFile.cstyle>
   ```
   脚本会自动定位本地 Cella 仓库（可通过 `--cella-root <path>` 或环境变量 `CELLA_REPO` 指定）并调用权威打包器 `scripts/pack-cstyle.mjs` 执行 `esbuild + lightningcss + DOMPurify` 全量编译打包与 DX 检查。若当前环境无 Cella 源码仓，先确保 Step 5 零错误并按输出指引交付源码目录。
 - **仓内官方样式包**：按 [references/builtin-integration.md](references/builtin-integration.md) 完成 2 处（默认包 3 处）注册表登记、同步单测并运行 G3/G6 门禁与组件测试。

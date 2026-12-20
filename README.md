@@ -27,7 +27,7 @@
 
 | Skill | Path | What It Covers | Included Scripts |
 |---|---|---|---|
-| **Cella Style Pack**<br>`cella-style-pack` | [`skills/cella-style-pack`](./skills/cella-style-pack/SKILL.md) | End-to-end guide for developing, validating, and bundling external `.cstyle` card faces for Cella canvas nodes (plus the built-in official face integration branch). Ships with the `sticky-note` capability contract, `@cella/style-sdk` primitives, 28 `--cella-*` public tokens, 68 allowlisted Hugeicons, and `FocusView` / `SidebarView` layout references. | `init-pack.mjs` (scaffolding)<br>`validate-pack.mjs` (zero-dep static preflight)<br>`pack.mjs` (bundler bridge) |
+| **Cella Style Pack**<br>`cella-style-pack` | [`skills/cella-style-pack`](./skills/cella-style-pack/SKILL.md) | End-to-end guide for developing, validating, and bundling external `.cstyle` card faces for Cella canvas nodes (plus the built-in official face integration branch). Ships with the `sticky-note` capability contract, `@cella/style-sdk` primitives, 28 `--cella-*` public tokens, 68 allowlisted Hugeicons, and `FocusView` / `SidebarView` layout references. | `init-pack.js` (scaffolding)<br>`validate-pack.js` (zero-dep static preflight)<br>`pack.js` (bundler bridge) |
 
 > More node capability contracts (Markdown, Image, Audio, Data nodes, etc.) and `.cwidget` canvas widget authoring skills will be added alongside Cella's Clean-Slate vNext milestones.
 
@@ -92,7 +92,7 @@ Once installed, simply describe the card face style you want to your coding agen
 
 ```bash
 # 1. Scaffold a compliant style pack directory (zero dependencies)
-node skills/cella-style-pack/scripts/init-pack.mjs ./my-polaroid-note \
+node skills/cella-style-pack/scripts/init-pack.js ./my-polaroid-note \
   --pack-id acme/polaroid-note \
   --target-type sticky-note \
   --name-zh "拍立得便签" \
@@ -100,14 +100,14 @@ node skills/cella-style-pack/scripts/init-pack.mjs ./my-polaroid-note \
   --resize-mode aspect-locked
 
 # 2. Run zero-dependency static preflight (manifest, icons, sandbox rules, CSS, quotas)
-node skills/cella-style-pack/scripts/validate-pack.mjs ./my-polaroid-note
+node skills/cella-style-pack/scripts/validate-pack.js ./my-polaroid-note
 
 # 3. Bundle into a verified .cstyle archive via local Cella repo (requires Node.js >= 22.15)
 CELLA_REPO=/path/to/Cella \
-  node skills/cella-style-pack/scripts/pack.mjs ./my-polaroid-note -o ./acme--polaroid-note.cstyle
+  node skills/cella-style-pack/scripts/pack.js ./my-polaroid-note -o ./acme--polaroid-note.cstyle
 ```
 
-> **Note**: Both `init-pack.mjs` and `validate-pack.mjs` use only Node.js built-in modules and run standalone anywhere. Producing the final `.cstyle` archive currently delegates to the Cella repository's bundler via `CELLA_REPO` or `--cella-root`.
+> **Note**: Both `init-pack.js` and `validate-pack.js` use only Node.js built-in modules and run standalone anywhere. Producing the final `.cstyle` archive currently delegates to the Cella repository's bundler via `CELLA_REPO` or `--cella-root`.
 
 ---
 

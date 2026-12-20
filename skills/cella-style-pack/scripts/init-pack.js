@@ -22,7 +22,7 @@ const VALID_RESIZE_MODES = new Set([
   'none'
 ])
 
-const USAGE = `Usage: node scripts/init-pack.mjs <targetDir> [options]
+const USAGE = `Usage: node scripts/init-pack.js <targetDir> [options]
 
 Options:
   --pack-id <scope/slug>    唯一样式包 ID（如 acme/polaroid-note，禁止 official/* 与 cella/*）
@@ -167,8 +167,8 @@ function main() {
       '',
       '下一步：',
       `  1. 按需编辑 ${outDir}/entry.tsx、style.css、manifest.json 与 preview.svg`,
-      `  2. 静态预检：node "${resolve(__dirname, 'validate-pack.mjs')}" "${outDir}"`,
-      `  3. 离线打包：node "${resolve(__dirname, 'pack.mjs')}" "${outDir}"`
+      `  2. 静态预检：node "${resolve(__dirname, 'validate-pack.js')}" "${outDir}"`,
+      `  3. 离线打包：node "${resolve(__dirname, 'pack.js')}" "${outDir}"`
     ].join('\n') + '\n'
   )
 }

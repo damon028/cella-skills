@@ -27,7 +27,7 @@
 
 | 技能 | 目录 | 适用场景 | 内置工具脚本 |
 |---|---|---|---|
-| **Cella 样式包开发**<br>`cella-style-pack` | [`skills/cella-style-pack`](./skills/cella-style-pack/SKILL.md) | 开发、预检与打包 Cella 画布节点外部 `.cstyle` 样式包（亦涵盖仓内官方内置卡面接线分支）；首批内置 `sticky-note` 能力契约、`@cella/style-sdk` 原语、28 枚 `--cella-*` 公开令牌、68 枚图标白名单及 `FocusView` / `SidebarView` 软骨架参考 | `init-pack.mjs`（脚手架）<br>`validate-pack.mjs`（零依赖静态预检）<br>`pack.mjs`（打包桥接） |
+| **Cella 样式包开发**<br>`cella-style-pack` | [`skills/cella-style-pack`](./skills/cella-style-pack/SKILL.md) | 开发、预检与打包 Cella 画布节点外部 `.cstyle` 样式包（亦涵盖仓内官方内置卡面接线分支）；首批内置 `sticky-note` 能力契约、`@cella/style-sdk` 原语、28 枚 `--cella-*` 公开令牌、68 枚图标白名单及 `FocusView` / `SidebarView` 软骨架参考 | `init-pack.js`（脚手架）<br>`validate-pack.js`（零依赖静态预检）<br>`pack.js`（打包桥接） |
 
 > 后续将随 Cella Clean-Slate vNext 演进持续扩充新节点能力契约（Markdown / 图片 / 音频 / 数据节点等）及 `.cwidget` 画布小组件开发技能。
 
@@ -92,7 +92,7 @@ cp -R cella-skills/skills/cella-style-pack ~/.agents/skills/
 
 ```bash
 # 1. 初始化合规样式包目录骨架（零依赖）
-node skills/cella-style-pack/scripts/init-pack.mjs ./my-polaroid-note \
+node skills/cella-style-pack/scripts/init-pack.js ./my-polaroid-note \
   --pack-id acme/polaroid-note \
   --target-type sticky-note \
   --name-zh "拍立得便签" \
@@ -100,14 +100,14 @@ node skills/cella-style-pack/scripts/init-pack.mjs ./my-polaroid-note \
   --resize-mode aspect-locked
 
 # 2. 零依赖静态预检（校验 manifest、图标白名单、沙箱禁令、CSS 与配额）
-node skills/cella-style-pack/scripts/validate-pack.mjs ./my-polaroid-note
+node skills/cella-style-pack/scripts/validate-pack.js ./my-polaroid-note
 
 # 3. 桥接本地 Cella 主仓执行完整编译、净化并打包为 .cstyle（需 Node.js >= 22.15）
 CELLA_REPO=/path/to/Cella \
-  node skills/cella-style-pack/scripts/pack.mjs ./my-polaroid-note -o ./acme--polaroid-note.cstyle
+  node skills/cella-style-pack/scripts/pack.js ./my-polaroid-note -o ./acme--polaroid-note.cstyle
 ```
 
-> **提示**：`init-pack.mjs` 与 `validate-pack.mjs` 为 100% 纯 Node.js 标准库实现，可在任何外部目录零依赖独立运行；最终 `.cstyle` 打包需本地具备 Cella 仓库（通过 `CELLA_REPO` 环境变量或 `--cella-root` 参数指定）。
+> **提示**：`init-pack.js` 与 `validate-pack.js` 为 100% 纯 Node.js 标准库实现，可在任何外部目录零依赖独立运行；最终 `.cstyle` 打包需本地具备 Cella 仓库（通过 `CELLA_REPO` 环境变量或 `--cella-root` 参数指定）。
 
 ---
 

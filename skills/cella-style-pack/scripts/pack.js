@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Cella `.cstyle` 打包桥接脚本（零依赖纯 Node.js ESM）。
- * 1. 先执行技能包自带 `validate-pack.mjs` 静态预检；
+ * 1. 先执行技能包自带 `validate-pack.js` 静态预检；
  * 2. 自动定位本地 Cella 主仓 `scripts/pack-cstyle.mjs` 并注入 `@cella/*` 路径别名解析，
  *    执行 `esbuild + lightningcss + DOMPurify` 完整权威打包。
  */
@@ -10,11 +10,11 @@ import { existsSync, realpathSync, statSync } from 'node:fs'
 import * as nodeModule from 'node:module'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { validatePackDir } from './validate-pack.mjs'
+import { validatePackDir } from './validate-pack.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
-const USAGE = `Usage: node scripts/pack.mjs <sourceDir> [options]
+const USAGE = `Usage: node scripts/pack.js <sourceDir> [options]
 
 Options:
   -o, --out <file>          输出 .cstyle 路径（默认 ./<scope>--<slug>.cstyle）

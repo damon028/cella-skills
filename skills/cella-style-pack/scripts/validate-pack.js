@@ -5,7 +5,7 @@
  * CSS 禁用选择器/@规则/外链、SVG 净化检查与多语种词典完整性。
  *
  * 注意：本脚本为开发期零依赖快速预检；外部 `.cstyle` 最终打包仍须通过
- * Cella 权威打包器（`scripts/pack.mjs` -> `scripts/pack-cstyle.mjs`）完成完整编译与净化。
+ * Cella 权威打包器（`scripts/pack.js` -> `scripts/pack-cstyle.mjs`）完成完整编译与净化。
  */
 
 import { existsSync, lstatSync, readdirSync, readFileSync, statSync } from 'node:fs'
@@ -164,7 +164,7 @@ const ALLOWED_EXTERNAL_IMPORTS = new Set([
   '@cella/style-sdk'
 ])
 
-const USAGE = `Usage: node scripts/validate-pack.mjs <packDir> [options]
+const USAGE = `Usage: node scripts/validate-pack.js <packDir> [options]
 
 Options:
   --builtin     按 Cella 仓内官方内置样式包口径校验（允许 official/*、检查 index.ts 与 Card.tsx）
