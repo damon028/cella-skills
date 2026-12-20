@@ -1,0 +1,6 @@
+{
+  "name": "cella-canvas-skills",
+  "version": "1.0.0",
+  "description": "Develop, validate, and bundle Cella canvas node style packs (.cstyle).",
+  "skills": "./skills"
+}

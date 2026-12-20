@@ -1,0 +1,19 @@
+{
+  "name": "cella-skills",
+  "interface": {
+    "displayName": "Cella Skills"
+  },
+  "plugins": [
+    {
+      "name": "cella-canvas-skills",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      }
+    }
+  ]
+}

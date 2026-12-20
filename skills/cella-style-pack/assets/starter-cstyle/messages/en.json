@@ -1,0 +1,16 @@
+{
+  "aria.card": "Sticky Note",
+  "aria.editor": "Edit sticky note text",
+  "placeholder.body": "Write a note…",
+  "controls.tint": "Paper Color",
+  "controls.fontSize": "Font Size",
+  "controls.textAlign": "Horizontal Alignment",
+  "controls.textAlign.left": "Align Left",
+  "controls.textAlign.center": "Align Center",
+  "controls.textAlign.right": "Align Right",
+  "controls.verticalAlign": "Vertical Alignment",
+  "controls.verticalAlign.top": "Align Top",
+  "controls.verticalAlign.middle": "Align Middle",
+  "controls.verticalAlign.bottom": "Align Bottom",
+  "controls.dashedBorder": "Dashed Border"
+}

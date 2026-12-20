@@ -1,0 +1,21 @@
+{
+  "name": "cella-skills",
+  "owner": {
+    "name": "damon028"
+  },
+  "metadata": {
+    "description": "Agent skills for developing, validating, and bundling Cella canvas style packs (.cstyle) and extensions.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "cella-canvas-skills",
+      "description": "Develop, validate, and bundle Cella canvas node style packs (.cstyle).",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/cella-style-pack"
+      ]
+    }
+  ]
+}

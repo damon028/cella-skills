@@ -1,0 +1,16 @@
+{
+  "aria.card": "便签",
+  "aria.editor": "编辑便签文字",
+  "placeholder.body": "写点什么…",
+  "controls.tint": "纸色",
+  "controls.fontSize": "字号",
+  "controls.textAlign": "水平对齐",
+  "controls.textAlign.left": "左对齐",
+  "controls.textAlign.center": "居中对齐",
+  "controls.textAlign.right": "右对齐",
+  "controls.verticalAlign": "垂直对齐",
+  "controls.verticalAlign.top": "顶端对齐",
+  "controls.verticalAlign.middle": "垂直居中",
+  "controls.verticalAlign.bottom": "底端对齐",
+  "controls.dashedBorder": "虚线描边"
+}

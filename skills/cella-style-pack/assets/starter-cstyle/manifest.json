@@ -1,0 +1,132 @@
+{
+  "manifestVersion": 1,
+  "packId": "acme/sticky-starter",
+  "targetType": "sticky-note",
+  "version": "1.0.0",
+  "capabilityVersionRange": "^1.0.0",
+  "requiredTools": ["setText", "updateTypography"],
+  "minAppVersion": "1.0.0",
+  "minSdkVersion": "1.0.0",
+  "name": {
+    "zh-Hans": "极简起手便签",
+    "en": "Minimal Starter Note"
+  },
+  "description": {
+    "zh-Hans": "符合 Cella 外部 .cstyle 沙箱契约的最小可运行便签卡面样板，支持 9+1 共享纸色、字号、九向对齐与边框样式微调。",
+    "en": "Minimal runnable external .cstyle sticky-note template supporting shared 9+1 tint, typography, 9-way alignment, and custom border toggle."
+  },
+  "author": "Acme",
+  "license": "MIT",
+  "preview": {
+    "file": "preview.svg",
+    "fit": "contain"
+  },
+  "elevation": "custom",
+  "geometry": {
+    "defaultSize": {
+      "width": 188,
+      "height": 188
+    },
+    "minSize": {
+      "width": 120,
+      "height": 120
+    },
+    "resizeMode": "free"
+  },
+  "styleControls": [
+    {
+      "key": "tint",
+      "type": "palette",
+      "labelKey": "controls.tint",
+      "table": "fill",
+      "default": "3",
+      "allowCustom": true,
+      "binding": {
+        "target": "tint",
+        "resetValue": "default",
+        "syncToolPrefs": true
+      }
+    },
+    {
+      "key": "fontSize",
+      "type": "slider",
+      "labelKey": "controls.fontSize",
+      "default": 14,
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "editableInput": true,
+      "inputMin": 12,
+      "inputMax": 40,
+      "detent": 14,
+      "binding": {
+        "target": "data",
+        "tool": "updateTypography",
+        "syncToolPrefs": true
+      }
+    },
+    {
+      "key": "textAlign",
+      "type": "segmented",
+      "labelKey": "controls.textAlign",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "labelKey": "controls.textAlign.left",
+          "icon": "TextAlignLeftIcon"
+        },
+        {
+          "value": "center",
+          "labelKey": "controls.textAlign.center",
+          "icon": "TextAlignCenterIcon"
+        },
+        {
+          "value": "right",
+          "labelKey": "controls.textAlign.right",
+          "icon": "TextAlignRightIcon"
+        }
+      ],
+      "binding": {
+        "target": "data",
+        "tool": "updateTypography",
+        "syncToolPrefs": true
+      }
+    },
+    {
+      "key": "verticalAlign",
+      "type": "segmented",
+      "labelKey": "controls.verticalAlign",
+      "default": "middle",
+      "options": [
+        {
+          "value": "top",
+          "labelKey": "controls.verticalAlign.top",
+          "icon": "AlignTopIcon"
+        },
+        {
+          "value": "middle",
+          "labelKey": "controls.verticalAlign.middle",
+          "icon": "AlignVerticalCenterIcon"
+        },
+        {
+          "value": "bottom",
+          "labelKey": "controls.verticalAlign.bottom",
+          "icon": "AlignBottomIcon"
+        }
+      ],
+      "binding": {
+        "target": "data",
+        "tool": "updateTypography",
+        "syncToolPrefs": true
+      }
+    },
+    {
+      "key": "dashedBorder",
+      "type": "toggle",
+      "labelKey": "controls.dashedBorder",
+      "default": false
+    }
+  ]
+}
